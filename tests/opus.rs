@@ -1,5 +1,5 @@
 use anyhow::Result;
-use iroh::Endpoint;
+use iroh::{Endpoint, Watcher};
 use iroh_roq::{Session, VarInt, ALPN};
 use rtp::packet::Packet as RtpPacket;
 use tokio_util::bytes::BytesMut;
@@ -47,7 +47,7 @@ async fn test_stream_opus_packets() -> Result<()> {
 
     let flow_id = VarInt::from_u32(0);
 
-    let ep2_addr = ep2.node_addr().await?;
+    let ep2_addr = ep2.node_addr().initialized().await;
 
     let _handle = tokio::task::spawn(async move {
         while let Some(incoming) = ep2.accept().await {

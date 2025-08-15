@@ -279,7 +279,7 @@ async fn read_varint<R: AsyncRead + Unpin>(conn: &mut R) -> Result<VarInt> {
 
 #[cfg(test)]
 mod tests {
-    use iroh::Endpoint;
+    use iroh::{Endpoint, Watcher};
     use rtp::packet::Packet as RtpPacket;
 
     use super::*;
@@ -300,7 +300,7 @@ mod tests {
 
         let flow_id = VarInt::from_u32(0);
 
-        let ep2_addr = ep2.node_addr().await?;
+        let ep2_addr = ep2.node_addr().initialized().await;
 
         let _handle = task::spawn(async move {
             while let Some(incoming) = ep2.accept().await {
@@ -354,7 +354,7 @@ mod tests {
 
         let flow_id = VarInt::from_u32(0);
 
-        let ep2_addr = ep2.node_addr().await?;
+        let ep2_addr = ep2.node_addr().initialized().await;
 
         let _handle = task::spawn(async move {
             while let Some(incoming) = ep2.accept().await {
